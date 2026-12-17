@@ -23,8 +23,10 @@ data class LeaveApplication(
 
     var status: String = "Pending",
 
-    var totalHours: Int = 0
+    var totalHours: Int = 0,
+
+    // Activity 2: Leave Decision Remarks & Approver Tracking (CR-LMS-2026-EVOLVE)
+    var decisionRemark: String = "",
+
+    var reviewedBy: String = ""
 )
-
-
-
