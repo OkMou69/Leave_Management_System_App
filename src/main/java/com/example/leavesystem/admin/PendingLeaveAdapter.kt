@@ -117,7 +117,11 @@ class PendingLeaveAdapter(
 
         holder.btnApprove.setOnClickListener {
 
+            val reviewer = EmployeeSession.employeeName.ifBlank { "Admin" }
             leave.status = "Approved"
+            // Activity 2: Leave Decision Remarks & Approver Tracking (CR-LMS-2026-EVOLVE)
+            leave.reviewedBy = reviewer
+            leave.decisionRemark = "Approved by $reviewer"
 
             val employee =
                 UserData.users.find {
@@ -180,7 +184,11 @@ class PendingLeaveAdapter(
 
         holder.btnReject.setOnClickListener {
 
+            val reviewer = EmployeeSession.employeeName.ifBlank { "Admin" }
             leave.status = "Rejected"
+            // Activity 2: Leave Decision Remarks & Approver Tracking (CR-LMS-2026-EVOLVE)
+            leave.reviewedBy = reviewer
+            leave.decisionRemark = "Rejected by $reviewer"
 
             val currentPosition =
                 holder.adapterPosition
