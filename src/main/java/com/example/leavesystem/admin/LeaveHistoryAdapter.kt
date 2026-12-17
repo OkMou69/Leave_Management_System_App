@@ -71,8 +71,16 @@ class LeaveHistoryAdapter(
         holder.tvHours.text =
             "Hours Requested: ${leave.totalHours}"
 
+        // Activity 2: Show decision remark and reviewer if available (CR-LMS-2026-EVOLVE)
+        val remarkText = if (leave.decisionRemark.isNotBlank() || leave.reviewedBy.isNotBlank()) {
+            val reviewer = leave.reviewedBy.ifBlank { "Admin" }
+            val remark = leave.decisionRemark.ifBlank { "No remark" }
+            "\nRemark ($reviewer): $remark"
+        } else {
+            ""
+        }
         holder.tvReason.text =
-            "Reason: ${leave.reason}"
+            "Reason: ${leave.reason}$remarkText"
 
         when (leave.status) {
 
